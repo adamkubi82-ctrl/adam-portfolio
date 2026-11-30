@@ -6,9 +6,8 @@
   <title>אדם קובי | אסטרטגיה, קונספטים וסיפור מותג</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -18,11 +17,13 @@
             en: ['Inter', 'sans-serif'],
           },
           colors: {
+            heroDark: '#262928',
+            heroMid: '#373C3A',
+            blush: '#EAE2D8',
             cream: '#F7F5F0',
             stone: '#EFECE6',
-            sand: '#E6E1D6',
             ink: '#1A1C1E',
-            charcoal: '#232629',
+            charcoal: '#1F2224',
             muted: '#5C6066',
             sage: '#4D665C',
             sageHover: '#3B5048',
@@ -40,15 +41,25 @@
       background-color: #F7F5F0;
       -webkit-font-smoothing: antialiased;
     }
-    .hero-gradient {
-      background: radial-gradient(circle at 18% 45%, #E4DFD3 0%, #F2EFE9 48%, #FAF9F6 100%);
+    /* גרדיאנט עמוק בהשראת הרפרנס עם צבעים חמים ומעושנים */
+    .hero-bg {
+      background: linear-gradient(125deg, #232625 0%, #343937 45%, #4A524E 100%);
     }
-    .cutout-blend {
+    /* הצורה האורגנית העגולה בצד (כמו ברפרנס של מיכל) */
+    .hero-circle {
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 70%, transparent 100%);
+    }
+    /* פס בהיר בצד שמאל מאחורי הדמות כדי להמיס את הרקע הלבן של התמונה החתוכה בצורה מושלמת */
+    .portrait-stage {
+      background: linear-gradient(180deg, #EAE2D8 0%, #DFD5C8 100%);
+    }
+    .cutout-clean {
       mix-blend-mode: multiply;
+      filter: contrast(1.06) brightness(1.04);
     }
     .logo-item {
       filter: grayscale(100%);
-      opacity: 0.62;
+      opacity: 0.65;
       transition: all 0.25s ease;
     }
     .logo-item:hover {
@@ -59,76 +70,81 @@
 </head>
 <body class="selection:bg-sage selection:text-white overflow-x-hidden">
 
-  <!-- הגדרות מרכזיות -->
+  <!-- הגדרות פרטי קשר -->
   <script>
     const SITE_CONFIG = {
       whatsappNumber: '972525135255',
       phoneDisplay: '052-5135255',
       phoneTel: '+972525135255',
-      email: 'adamkubi82@gmail.com',
-      supabaseUrl: 'https://smrutmhgyegstcwlklwg.supabase.co',
-      supabaseKey: 'sb_publishable_HqkRXFk0ne-_YUDogoqawg_SbQBXXUD'
+      email: 'adamkubi82@gmail.com'
     };
   </script>
 
-  <!-- מסך פתיחה (Hero) -->
-  <section class="hero-gradient relative pt-10 pb-0 md:pt-14 overflow-hidden border-b border-borderSoft">
+  <!-- מסך פתיחה (Hero) בהשראת הרפרנס: גרדיאנט, סקיילים, בלוק ר' והדמות בצד -->
+  <section class="hero-bg relative text-white overflow-hidden">
     
-    <!-- צורות גיאומטריות אלכסוניות ועומק בצד שמאל -->
-    <div class="hidden lg:block absolute top-0 bottom-0 left-0 w-[46%] pointer-events-none">
-      <div class="absolute inset-0 bg-gradient-to-br from-[#DFD8CA]/70 via-[#D3CBB9]/50 to-[#C4BBA6]/60" style="clip-path: polygon(0 0, 82% 0, 100% 100%, 0% 100%);"></div>
-      <div class="absolute -left-24 top-12 w-[520px] h-[520px] rounded-full border border-[#1A1C1E]/[0.07]"></div>
-      <div class="absolute -left-10 top-28 w-[380px] h-[380px] rounded-full bg-[#4D665C]/[0.08]"></div>
-    </div>
+    <!-- עיגול עומק גדול ברקע מצד ימין/מרכז כמו ברפרנס -->
+    <div class="hero-circle absolute -right-32 top-16 w-[640px] h-[640px] rounded-full pointer-events-none"></div>
+
+    <!-- אזור בהיר אלגנטי בצד שמאל מאחורי הדמות (מבטיח חיתוך נקי בלי ריבוע אפור) -->
+    <div class="hidden lg:block portrait-stage absolute top-0 bottom-0 left-0 w-[39%] pointer-events-none" style="clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);"></div>
 
     <div class="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
       
       <!-- חתימה עליונה נקייה -->
-      <div class="mb-12 md:mb-16">
-        <div class="inline-block">
-          <span class="block text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-none">אדם קובי</span>
-          <span class="block text-xs sm:text-sm font-normal text-muted mt-1.5 tracking-wide">אסטרטגיה, קונספטים וסיפור מותג.</span>
+      <div class="pt-8 md:pt-11 pb-8 md:pb-12 flex items-center justify-between">
+        <div>
+          <span class="block text-2xl sm:text-3xl font-bold tracking-tight text-white leading-none">אדם קובי</span>
+          <span class="block text-xs sm:text-sm font-light text-white/75 mt-1.5 tracking-wide">אסטרטגיה, קונספטים וסיפור מותג.</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         
-        <!-- צד ימין: הוק ראשי + הנעה לפעולה -->
-        <div class="lg:col-span-7 pb-14 md:pb-24 space-y-6">
-          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-ink leading-[1.15] tracking-[-0.015em]">
-            כשכולם נשמעים כמו AI,<br class="hidden sm:inline" />
+        <!-- צד ימין: המשפט הראשי + בלוק ה-ר' מתחת -->
+        <div class="lg:col-span-7 pb-12 md:pb-20">
+          
+          <!-- הוק ראשי באותו סקייל עוצמתי של הרפרנס -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.14] tracking-[-0.015em] mb-8">
+            כשכולם נשמעים כמו AI,<br />
             מותגים מנצחים בזכות מחשבה חדה.
           </h1>
-          
-          <p class="text-lg sm:text-xl font-light text-muted leading-relaxed max-w-xl">
-            20 שנות קריאייטיב במשרדי הפרסום הגדולים – עכשיו איתכם.
-          </p>
 
-          <div class="pt-4 space-y-3">
-            <p class="text-base sm:text-lg font-semibold text-ink">
-              צריכים את הראש שיפצח?
+          <!-- בלוק ה-ר' הבהיר מתחת (כהמשך למשפט + הנעה לפעולה, בדיוק כמו ברפרנס) -->
+          <div class="relative bg-blush text-ink p-7 sm:p-9 rounded-[2px] shadow-xl max-w-xl lg:-ml-12 z-20">
+            <!-- שפיץ/המשך קטן למעלה כמו ברפרנס -->
+            <div class="w-4 h-4 bg-blush rotate-45 absolute -top-2 right-10"></div>
+            
+            <p class="text-xl sm:text-2xl font-normal text-ink leading-snug">
+              20 שנות קריאייטיב במשרדי הפרסום הגדולים – <strong class="font-bold">עכשיו איתכם.</strong>
             </p>
-            <div>
-              <a href="#contact" class="inline-block bg-sage hover:bg-sageHover text-white text-sm sm:text-base font-medium tracking-wide px-9 py-3.5 rounded-[3px] shadow-sm transition-all">
+
+            <div class="mt-6 pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-4">
+              <span class="text-base sm:text-lg font-semibold text-ink">
+                צריכים את הראש שיפצח?
+              </span>
+              <a href="#contact" class="bg-sage hover:bg-sageHover text-white text-sm sm:text-base font-semibold px-7 py-3 rounded-[2px] transition-colors shadow-sm">
                 בואו נדבר
               </a>
             </div>
           </div>
+
         </div>
 
-        <!-- צד שמאל: פורטרט חתוך (Cutout) עם הקעקועים -->
+        <!-- צד שמאל: הדמות החתוכה בסקייל מלא מהמותניים ומעלה -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end self-end">
-          <div class="relative w-72 sm:w-80 md:w-[380px] flex items-end justify-center">
-            <div class="lg:hidden absolute inset-x-4 bottom-0 h-[85%] rounded-t-full bg-gradient-to-t from-[#D8D0C0] to-[#EAE5DA]"></div>
+          <div class="relative w-72 sm:w-80 md:w-[390px] flex items-end justify-center pt-4 lg:pt-0">
+            <!-- במובייל רקע בהיר רך מתחת לדמות -->
+            <div class="lg:hidden portrait-stage absolute inset-x-2 bottom-0 top-6 rounded-t-2xl"></div>
             <img 
               id="adam-portrait"
               src="adam.jpg" 
               alt="אדם קובי" 
-              class="relative z-10 w-full h-auto object-contain cutout-blend select-none"
+              class="relative z-10 w-full h-auto object-contain cutout-clean select-none"
             />
-            <div id="portrait-fallback" style="display:none;" class="w-full aspect-[4/5] mb-10 rounded bg-stone/80 border border-borderSoft flex-col items-center justify-center text-center p-6 text-muted">
-              <span class="text-sm font-semibold text-ink mb-1">העלה את התמונה החדשה בשם adam.jpg</span>
-              <span class="text-xs">לאותה תיקייה ב-GitHub והיא תיטען כאן אוטומטית</span>
+            <div id="portrait-fallback" style="display:none;" class="relative z-10 w-full aspect-[3/4] mb-8 rounded bg-white/90 text-ink flex-col items-center justify-center text-center p-6">
+              <span class="text-sm font-bold mb-1">העלה את התמונה החתוכה בשם adam.jpg</span>
+              <span class="text-xs text-muted">לתיקייה ב-GitHub</span>
             </div>
           </div>
         </div>
@@ -137,67 +153,65 @@
     </div>
   </section>
 
-  <!-- רצועת לוגואים של המותגים -->
-  <section class="bg-white py-12 border-b border-borderSoft">
+  <!-- רצועת לוגואים אמיתיים של המותגים -->
+  <section class="bg-white py-10 border-b border-borderSoft">
     <div class="max-w-5xl mx-auto px-6 md:px-10">
-      <p class="text-xs font-medium tracking-[0.16em] text-muted uppercase mb-8 text-center">
+      <p class="text-[11px] font-semibold tracking-[0.18em] text-muted uppercase mb-7 text-center">
         מהלכים וקמפיינים עבור מותגים מובילים
       </p>
       
-      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-7 items-center justify-items-center">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" class="logo-item h-6 sm:h-7 w-auto object-contain" />
-        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW" class="logo-item h-8 sm:h-9 w-auto object-contain" />
-        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Jeep_logo.svg" alt="Jeep" class="logo-item h-6 sm:h-7 w-auto object-contain" />
-        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/M%26M%27s_logo.svg" alt="M&M's" class="logo-item h-6 sm:h-7 w-auto object-contain" />
-        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Mitsubishi_logo.svg" alt="Mitsubishi" class="logo-item h-7 sm:h-8 w-auto object-contain" />
-        <img src="https://upload.wikimedia.org/wikipedia/he/6/6b/Bank_Hapoalim_logo.svg" alt="בנק הפועלים" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink\'>בנק הפועלים</span>'" />
-        <img src="https://upload.wikimedia.org/wikipedia/he/0/07/Bezeq_logo.svg" alt="בזק" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-base text-ink\'>בזק</span>'" />
-        <img src="https://upload.wikimedia.org/wikipedia/he/7/75/Tambour_logo.svg" alt="טמבור" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink border border-ink px-1.5\'>טמבור</span>'" />
-        <img src="https://upload.wikimedia.org/wikipedia/he/8/87/Mei_Eden_logo.svg" alt="מי עדן" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink\'>מי עדן</span>'" />
+      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-6 items-center justify-items-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" class="logo-item h-6 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW" class="logo-item h-8 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Jeep_logo.svg" alt="Jeep" class="logo-item h-6 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/M%26M%27s_logo.svg" alt="M&M's" class="logo-item h-6 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Mitsubishi_logo.svg" alt="Mitsubishi" class="logo-item h-7 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/6/6b/Bank_Hapoalim_logo.svg" alt="בנק הפועלים" class="logo-item h-6 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink\'>בנק הפועלים</span>'" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/0/07/Bezeq_logo.svg" alt="בזק" class="logo-item h-6 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-base text-ink\'>בזק</span>'" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/7/75/Tambour_logo.svg" alt="טמבור" class="logo-item h-6 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink border border-ink px-1.5\'>טמבור</span>'" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/8/87/Mei_Eden_logo.svg" alt="מי עדן" class="logo-item h-6 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink\'>מי עדן</span>'" />
       </div>
     </div>
   </section>
 
-  <!-- תחומי התמחות -->
-  <section id="services" class="bg-stone py-20 md:py-24 border-b border-borderSoft">
-    <div class="max-w-4xl mx-auto px-6 md:px-10">
-      <div class="mb-12">
-        <span class="text-xs font-semibold tracking-[0.18em] text-sage uppercase">תחומי התמחות</span>
-        <h2 class="text-2xl sm:text-3xl font-semibold text-ink mt-2">
-          ראש אסטרטגי וקריאייטיבי לצוותים שכבר יודעים לבצע.
-        </h2>
+  <!-- תחומי התמחות (מצומצם ומהודק בשורה אחת, בלי הכותרת שהעפנו) -->
+  <section id="services" class="bg-cream py-12 md:py-14 border-b border-borderSoft">
+    <div class="max-w-5xl mx-auto px-6 md:px-10">
+      <div class="mb-6 flex items-center gap-3">
+        <span class="h-[1px] w-6 bg-sage"></span>
+        <h2 class="text-xs font-bold tracking-[0.18em] text-sage uppercase">תחומי התמחות</h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
-          <span class="font-en text-xs font-semibold text-sage">01</span>
-          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">פיצוח אסטרטגי וקונספט</h3>
-          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-            הרעיון המרכזי להשקה, מיתוג מחדש או קמפיין. זיקוק המסר שמבדל אתכם מהמתחרים ומייצר תנועה עסקית.
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white p-5 rounded-[3px] border border-borderSoft">
+          <span class="font-en text-[11px] font-bold text-sage">01</span>
+          <h3 class="text-base font-bold text-ink mt-1 mb-1">פיצוח אסטרטגי וקונספט</h3>
+          <p class="text-muted font-light text-sm leading-relaxed">
+            הרעיון המרכזי להשקה, מיתוג מחדש או קמפיין שמבדל אתכם ומייצר תנועה.
           </p>
         </div>
 
-        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
-          <span class="font-en text-xs font-semibold text-sage">02</span>
-          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">סטוריטלינג ושפה מותגית</h3>
-          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-            לזקק מוצר טכנולוגי או שירות מורכב לסיפור אנושי, חד וברור שאי אפשר להתעלם ממנו.
+        <div class="bg-white p-5 rounded-[3px] border border-borderSoft">
+          <span class="font-en text-[11px] font-bold text-sage">02</span>
+          <h3 class="text-base font-bold text-ink mt-1 mb-1">סטוריטלינג ושפה מותגית</h3>
+          <p class="text-muted font-light text-sm leading-relaxed">
+            זיקוק מוצר טכנולוגי או שירות מורכב לסיפור אנושי, חד וברור.
           </p>
         </div>
 
-        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
-          <span class="font-en text-xs font-semibold text-sage">03</span>
-          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">Naming</h3>
-          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-            שמות לחברות, מוצרים ומהלכים, לצד טאגליינים שמחזיקים קטגוריה ונשארים בזיכרון.
+        <div class="bg-white p-5 rounded-[3px] border border-borderSoft">
+          <span class="font-en text-[11px] font-bold text-sage">03</span>
+          <h3 class="text-base font-bold text-ink mt-1 mb-1">Naming</h3>
+          <p class="text-muted font-light text-sm leading-relaxed">
+            שמות לחברות, מוצרים ומהלכים, לצד טאגליינים שנשארים בזיכרון.
           </p>
         </div>
 
-        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
-          <span class="font-en text-xs font-semibold text-sage">04</span>
-          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">נכסי דגל</h3>
-          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-            אתרים, דפי נחיתה ומצגות משקיעים – בשיתוף מלא עם צוות הביצוע שלכם או מקצוענים שאני מגייס.
+        <div class="bg-white p-5 rounded-[3px] border border-borderSoft">
+          <span class="font-en text-[11px] font-bold text-sage">04</span>
+          <h3 class="text-base font-bold text-ink mt-1 mb-1">נכסי דגל</h3>
+          <p class="text-muted font-light text-sm leading-relaxed">
+            אתרים, דפי נחיתה ומצגות משקיעים – עם הצוות שלכם או מקצוענים שלי.
           </p>
         </div>
       </div>
@@ -205,26 +219,26 @@
   </section>
 
   <!-- פיצוחים נבחרים -->
-  <section id="work" class="bg-charcoal text-white py-20 md:py-28">
+  <section id="work" class="bg-charcoal text-white py-16 md:py-24">
     <div class="max-w-5xl mx-auto px-6 md:px-10">
       
-      <div class="max-w-3xl mb-14">
-        <p class="text-2xl sm:text-3xl md:text-4xl font-light text-white leading-[1.35] mb-6">
+      <div class="max-w-3xl mb-12">
+        <p class="text-2xl sm:text-3xl md:text-4xl font-light text-white leading-[1.35] mb-5">
           "הכלים התרחבו, העיקרון נשאר: לזהות אמת עסקית ולתרגם אותה לרעיון."
         </p>
         <div class="flex items-center gap-3">
           <span class="h-[1px] w-8 bg-sage"></span>
-          <h2 class="text-sm font-semibold tracking-[0.18em] text-[#A8B8B0] uppercase">
+          <h2 class="text-xs font-bold tracking-[0.18em] text-[#A8B8B0] uppercase">
             פיצוחים נבחרים
           </h2>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- עבודה 1: סרטן השד -->
+        <!-- עבודה 1: סרטן השד (עם מנגנון גיבוי אוטומטי לתמונה מיוטיוב) -->
         <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
           <div onclick="openMedia('video', 'HBFJpgTVJ6s', 'המאבק בסרטן השד – זוכה Eurobest & Golden Drum')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
-            <img src="https://i.ytimg.com/vi/HBFJpgTVJ6s/mqdefault.jpg" alt="המאבק בסרטן השד" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img id="yt-thumb-1" src="https://img.youtube.com/vi/HBFJpgTVJ6s/hqdefault.jpg" alt="המאבק בסרטן השד" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -250,7 +264,7 @@
         <!-- עבודה 2: מי עדן -->
         <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
           <div onclick="openMedia('video', 'DPlMnUfOJ_E', 'מי עדן – השקת הפקק החכם')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
-            <img src="https://i.ytimg.com/vi/DPlMnUfOJ_E/mqdefault.jpg" alt="מי עדן הפקק החכם" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src="https://img.youtube.com/vi/DPlMnUfOJ_E/hqdefault.jpg" alt="מי עדן הפקק החכם" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -273,7 +287,7 @@
         <!-- עבודה 3: M&M'S -->
         <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
           <div onclick="openMedia('video', 'UmCgYDqQcDs', 'M&M\'S – סדרת השותפים')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
-            <img src="https://i.ytimg.com/vi/UmCgYDqQcDs/mqdefault.jpg" alt="M&M'S" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src="https://img.youtube.com/vi/UmCgYDqQcDs/hqdefault.jpg" alt="M&M'S" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -296,7 +310,7 @@
         <!-- עבודה 4: מיצובישי -->
         <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
           <div onclick="openMedia('video', 'n1qIcOFnfOE', 'מיצובישי פאג׳רו – דקאר פרו')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
-            <img src="https://i.ytimg.com/vi/n1qIcOFnfOE/mqdefault.jpg" alt="מיצובישי פאג׳רו" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src="https://img.youtube.com/vi/n1qIcOFnfOE/hqdefault.jpg" alt="מיצובישי פאג׳רו" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
               <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -361,72 +375,40 @@
     </div>
   </section>
 
-  <!-- רקע + יצירת קשר -->
-  <section id="about" class="bg-cream py-20 md:py-28">
-    <div class="max-w-5xl mx-auto px-6 md:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-        
-        <div class="lg:col-span-6 space-y-6">
-          <span class="text-xs font-semibold tracking-[0.18em] text-sage uppercase">רקע</span>
-          <h2 class="text-3xl sm:text-4xl font-semibold text-ink leading-snug">
-            ניסיון של משרד גדול. אכפתיות של שותף למטרה.
-          </h2>
-          <p class="text-lg font-light text-ink/85 leading-relaxed">
-            נעים מאוד, אדם. בן 44 משוהם. אחרי שני עשורים בחדרי הקריאייטיב של משרדי הפרסום הגדולים, אני מביא את אותו עומק מחשבתי ישירות לשולחן שלכם – בלי פוליטיקה, בלי ההסתעפויות של משרד פרסום, בשירותיות ויחס אישי.
-          </p>
+  <!-- רקע + יצירת קשר נקייה (בלי טופס: וואטסאפ, מייל, ומספר טלפון לחיץ) -->
+  <section id="contact" class="bg-blush py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-6 md:px-10 text-center space-y-6">
+      <span class="text-xs font-bold tracking-[0.18em] text-sage uppercase">רקע</span>
+      
+      <h2 class="text-3xl sm:text-4xl font-bold text-ink leading-snug">
+        ניסיון של משרד גדול. אכפתיות של שותף למטרה.
+      </h2>
+      
+      <p class="text-lg sm:text-xl font-light text-ink/85 leading-relaxed">
+        נעים מאוד, אדם. בן 44 משוהם. אחרי שני עשורים בחדרי הקריאייטיב של משרדי הפרסום הגדולים, אני מביא את אותו עומק מחשבתי ישירות לשולחן שלכם – בלי פוליטיקה, בלי ההסתעפויות של משרד פרסום, בשירותיות ויחס אישי.
+      </p>
 
-          <!-- יצירת קשר ישירה: כפתורים קצרים + מספר טלפון כתוב ולחיץ -->
-          <div id="contact" class="pt-6 border-t border-borderSoft space-y-5">
-            <div class="flex flex-wrap gap-3">
-              <a id="wa-link" href="https://wa.me/972525135255" target="_blank" class="bg-sage hover:bg-sageHover text-white font-medium px-6 py-2.5 rounded-[3px] text-sm transition-colors">
-                וואטסאפ
-              </a>
-              <a id="tel-btn" href="tel:+972525135255" class="bg-white hover:bg-stone text-ink border border-borderSoft font-medium px-6 py-2.5 rounded-[3px] text-sm transition-colors">
-                טלפון
-              </a>
-              <a id="mail-link" href="mailto:adamkubi82@gmail.com" class="bg-white hover:bg-stone text-ink border border-borderSoft font-medium px-6 py-2.5 rounded-[3px] text-sm transition-colors">
-                מייל
-              </a>
-            </div>
-
-            <div>
-              <a id="tel-text" href="tel:+972525135255" dir="ltr" class="inline-block text-2xl sm:text-3xl font-semibold text-ink hover:text-sage transition-colors tracking-tight">
-                052-5135255
-              </a>
-            </div>
-          </div>
+      <!-- שני כפתורים קצרים (וואטסאפ + מייל) ומספר טלפון לחיץ מתחת -->
+      <div class="pt-6 space-y-5">
+        <div class="flex items-center justify-center gap-4">
+          <a id="wa-link" href="https://wa.me/972525135255" target="_blank" class="bg-sage hover:bg-sageHover text-white font-semibold px-8 py-3 rounded-[3px] text-sm sm:text-base transition-colors shadow-sm">
+            וואטסאפ
+          </a>
+          <a id="mail-link" href="mailto:adamkubi82@gmail.com" class="bg-white hover:bg-cream text-ink border border-ink/15 font-semibold px-8 py-3 rounded-[3px] text-sm sm:text-base transition-colors">
+            מייל
+          </a>
         </div>
 
-        <!-- טופס מהיר שמחובר ל-Supabase -->
-        <div class="lg:col-span-6 bg-white p-8 sm:p-10 rounded-[4px] border border-borderSoft shadow-sm">
-          <h3 class="text-xl font-semibold text-ink mb-1.5">או השאירו פרטים ואחזור אליכם</h3>
-          <p class="text-sm font-light text-muted mb-6">בלי אנשי מכירות בדרך — הפנייה מגיעה ישירות אליי.</p>
-
-          <form id="lead-form" class="space-y-4">
-            <div>
-              <label for="name" class="block text-xs font-medium text-ink mb-1.5">שם מלא</label>
-              <input type="text" id="name" required placeholder="איך קוראים לך?" class="w-full bg-cream border border-borderSoft rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage" />
-            </div>
-            <div>
-              <label for="contact-info" class="block text-xs font-medium text-ink mb-1.5">טלפון או מייל</label>
-              <input type="text" id="contact-info" required placeholder="לאן לחזור?" class="w-full bg-cream border border-borderSoft rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage" />
-            </div>
-            <div>
-              <label for="message" class="block text-xs font-medium text-ink mb-1.5">על איזה אתגר או מהלך מדובר? (אופציונלי)</label>
-              <textarea id="message" rows="3" placeholder="השקה, מיתוג מחדש, אתר או פיצוח קריאייטיבי..." class="w-full bg-cream border border-borderSoft rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage"></textarea>
-            </div>
-            <button type="submit" id="submit-btn" class="w-full bg-ink hover:bg-sage text-white font-medium py-3.5 rounded-[3px] text-sm transition-colors">
-              שליחה
-            </button>
-            <p id="form-status" class="text-sm font-medium text-center hidden pt-2"></p>
-          </form>
+        <div>
+          <a id="tel-text" href="tel:+972525135255" dir="ltr" class="inline-block text-2xl sm:text-3xl font-bold text-ink hover:text-sage transition-colors tracking-tight">
+            052-5135255
+          </a>
         </div>
-
       </div>
     </div>
   </section>
 
-  <footer class="bg-stone border-t border-borderSoft py-7 text-center text-xs font-light text-muted">
+  <footer class="bg-stone border-t border-borderSoft py-6 text-center text-xs font-light text-muted">
     <div class="max-w-5xl mx-auto px-6">
       © 2026 אדם קובי — אסטרטגיה, קונספטים וסיפור מותג.
     </div>
@@ -468,46 +450,21 @@
       document.getElementById('portrait-fallback').style.display = 'flex';
     });
 
-    attachFallback('tambour-thumb', ['tambour.jpg', 'tambour.JPG', 'tambour.jpeg', 'tambour.png', 'story.jpg']);
-    attachFallback('jeep-thumb', ['jeep.jpg', 'jeep.JPG', 'jeep.jpeg', 'jeep.png', 'jeep7.jpg']);
+    // גיבוי לתמונת יוטיוב של סרטן השד
+    attachFallback('yt-thumb-1', [
+      'https://img.youtube.com/vi/HBFJpgTVJ6s/hqdefault.jpg',
+      'https://img.youtube.com/vi/HBFJpgTVJ6s/0.jpg',
+      'https://i.ytimg.com/vi/HBFJpgTVJ6s/default.jpg'
+    ]);
+
+    // מזהה אוטומטית tambour.jpg או story.jpg (השם המקורי)
+    attachFallback('tambour-thumb', ['tambour.jpg', 'tambour.JPG', 'story.jpg', 'story.JPG', 'tambour.png']);
+    attachFallback('jeep-thumb', ['jeep.jpg', 'jeep.JPG', 'jeep7.jpg', 'jeep7.JPG', 'jeep.png']);
 
     document.getElementById('wa-link').href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent('היי אדם, הגעתי מהאתר שלך ואשמח לדבר')}`;
-    document.getElementById('tel-btn').href = `tel:${SITE_CONFIG.phoneTel}`;
     document.getElementById('tel-text').href = `tel:${SITE_CONFIG.phoneTel}`;
     document.getElementById('tel-text').textContent = SITE_CONFIG.phoneDisplay;
     document.getElementById('mail-link').href = `mailto:${SITE_CONFIG.email}`;
-
-    const supabaseClient = window.supabase.createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseKey);
-
-    document.getElementById('lead-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      const status = document.getElementById('form-status');
-      const name = document.getElementById('name').value.trim();
-      const contact = document.getElementById('contact-info').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      btn.disabled = true;
-      btn.textContent = 'שולח...';
-      status.classList.add('hidden');
-
-      const { error } = await supabaseClient
-        .from('leads')
-        .insert([{ name, contact, message }]);
-
-      if (error) {
-        status.textContent = 'אירעה שגיאה בשליחה. מוזמן לפנות אליי ישירות בוואטסאפ או בטלפון.';
-        status.className = 'text-sm font-medium text-center text-red-600 pt-2 block';
-        btn.disabled = false;
-        btn.textContent = 'שליחה';
-      } else {
-        status.textContent = 'תודה, הפרטים התקבלו. אחזור אליך בהקדם.';
-        status.className = 'text-sm font-semibold text-center text-sage pt-2 block';
-        document.getElementById('lead-form').reset();
-        btn.disabled = false;
-        btn.textContent = 'שליחה';
-      }
-    });
 
     function openMedia(type, source, title) {
       const modal = document.getElementById('media-modal');
