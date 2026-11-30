@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>אדם | אסטרטגיה, קונספטים וסיפור מותג</title>
+  <title>אדם קובי | אסטרטגיה, קונספטים וסיפור מותג</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -18,13 +18,15 @@
             en: ['Inter', 'sans-serif'],
           },
           colors: {
-            canvas: '#F4F2ED',
-            surface: '#FAF9F6',
-            ink: '#181A1B',
-            muted: '#5E6266',
-            sage: '#4F635B',
-            sageHover: '#3D4E47',
-            hairline: '#E2DFD7',
+            cream: '#F7F5F0',
+            stone: '#EFECE6',
+            sand: '#E6E1D6',
+            ink: '#1A1C1E',
+            charcoal: '#232629',
+            muted: '#5C6066',
+            sage: '#4D665C',
+            sageHover: '#3B5048',
+            borderSoft: '#E2DDD3',
           }
         }
       }
@@ -33,16 +35,24 @@
   <style>
     html { scroll-behavior: smooth; }
     body {
-      background-color: #F4F2ED;
-      color: #181A1B;
       font-family: 'Assistant', sans-serif;
+      color: #1A1C1E;
+      background-color: #F7F5F0;
       -webkit-font-smoothing: antialiased;
     }
-    .brand-logo {
-      opacity: 0.55;
-      transition: opacity 0.25s ease;
+    .hero-gradient {
+      background: radial-gradient(circle at 18% 45%, #E4DFD3 0%, #F2EFE9 48%, #FAF9F6 100%);
     }
-    .brand-logo:hover {
+    .cutout-blend {
+      mix-blend-mode: multiply;
+    }
+    .logo-item {
+      filter: grayscale(100%);
+      opacity: 0.62;
+      transition: all 0.25s ease;
+    }
+    .logo-item:hover {
+      filter: grayscale(0%);
       opacity: 1;
     }
   </style>
@@ -52,92 +62,73 @@
   <!-- הגדרות מרכזיות -->
   <script>
     const SITE_CONFIG = {
-      whatsappNumber: '972500000000', // החלף למספר שלך בלי פלוס
-      phoneDisplay: '050-0000000',    // החלף למספר לתצוגה
-      phoneTel: '+972500000000',      // החלף למספר לחיוג
-      email: 'adam@example.com',      // החלף למייל שלך
+      whatsappNumber: '972525135255',
+      phoneDisplay: '052-5135255',
+      phoneTel: '+972525135255',
+      email: 'adamkubi82@gmail.com',
       supabaseUrl: 'https://smrutmhgyegstcwlklwg.supabase.co',
       supabaseKey: 'sb_publishable_HqkRXFk0ne-_YUDogoqawg_SbQBXXUD'
     };
   </script>
 
-  <!-- ניווט עליון מאוורר ונקי כמו ברפרנס -->
-  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-hairline/70">
-    <div class="max-w-6xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-      <a href="#" class="flex flex-col">
-        <span class="text-2xl font-light tracking-tight text-ink leading-none">אדם</span>
-        <span class="font-en text-[10px] font-medium tracking-[0.22em] text-muted mt-1.5 uppercase">Strategy &amp; Creative</span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-10 text-sm font-normal tracking-wide text-muted">
-        <a href="#services" class="hover:text-ink transition-colors">תחומי התמחות</a>
-        <a href="#work" class="hover:text-ink transition-colors">נבחרת עבודות</a>
-        <a href="#about" class="hover:text-ink transition-colors">רקע</a>
-        <a href="#contact" class="text-ink font-semibold border-b border-ink/40 pb-0.5 hover:border-sage hover:text-sage transition-colors">
-          יצירת קשר
-        </a>
-      </nav>
-
-      <a href="#contact" class="md:hidden text-xs font-semibold tracking-wider uppercase text-ink border-b border-ink pb-0.5">
-        בואו נדבר
-      </a>
+  <!-- מסך פתיחה (Hero) -->
+  <section class="hero-gradient relative pt-10 pb-0 md:pt-14 overflow-hidden border-b border-borderSoft">
+    
+    <!-- צורות גיאומטריות אלכסוניות ועומק בצד שמאל -->
+    <div class="hidden lg:block absolute top-0 bottom-0 left-0 w-[46%] pointer-events-none">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#DFD8CA]/70 via-[#D3CBB9]/50 to-[#C4BBA6]/60" style="clip-path: polygon(0 0, 82% 0, 100% 100%, 0% 100%);"></div>
+      <div class="absolute -left-24 top-12 w-[520px] h-[520px] rounded-full border border-[#1A1C1E]/[0.07]"></div>
+      <div class="absolute -left-10 top-28 w-[380px] h-[380px] rounded-full bg-[#4D665C]/[0.08]"></div>
     </div>
-  </header>
-
-  <!-- מסך פתיחה (Hero) בהשראת הרפרנסים - מאוזן, אוורירי ומדויק -->
-  <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
-    <!-- קו ארכיטקטוני דק ועדין ברקע (כמו ברפרנס של Kelsey) -->
-    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1440 700" fill="none" preserveAspectRatio="none">
-      <path d="M-100 580 C 320 680, 560 120, 1540 80" stroke="#DCD8CE" stroke-width="1.2" />
-    </svg>
 
     <div class="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      
+      <!-- חתימה עליונה נקייה -->
+      <div class="mb-12 md:mb-16">
+        <div class="inline-block">
+          <span class="block text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-none">אדם קובי</span>
+          <span class="block text-xs sm:text-sm font-normal text-muted mt-1.5 tracking-wide">אסטרטגיה, קונספטים וסיפור מותג.</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
         
-        <!-- צד ימין: טיפוגרפיה מעודנת ומדויקת -->
-        <div class="lg:col-span-7 space-y-6">
-          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-ink leading-[1.16] tracking-[-0.015em]">
+        <!-- צד ימין: הוק ראשי + הנעה לפעולה -->
+        <div class="lg:col-span-7 pb-14 md:pb-24 space-y-6">
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-ink leading-[1.15] tracking-[-0.015em]">
             כשכולם נשמעים כמו AI,<br class="hidden sm:inline" />
             מותגים מנצחים בזכות מחשבה חדה.
           </h1>
           
-          <div class="space-y-1.5 pt-1 max-w-xl">
-            <p class="text-lg sm:text-xl font-semibold text-sage">
-              אסטרטגיה, קונספטים וסיפור מותג.
-            </p>
-            <p class="text-lg sm:text-xl font-light text-muted leading-relaxed">
-              20 שנות קריאייטיב במשרדי הפרסום הגדולים – עכשיו איתכם.
-            </p>
-          </div>
+          <p class="text-lg sm:text-xl font-light text-muted leading-relaxed max-w-xl">
+            20 שנות קריאייטיב במשרדי הפרסום הגדולים – עכשיו איתכם.
+          </p>
 
-          <!-- כפתור מאופק ואלגנטי בסגנון הרפרנס -->
-          <div class="pt-4 flex flex-wrap items-center gap-7">
-            <a href="#contact" class="bg-sage hover:bg-sageHover text-white text-sm font-medium tracking-wide px-7 py-3.5 rounded-[3px] transition-colors">
-              צריכים את הראש שיפצח? בואו נדבר
-            </a>
-            <a href="#work" class="text-sm font-medium text-muted hover:text-ink transition-colors flex items-center gap-1.5">
-              <span>לצפייה בעבודות</span>
-              <span class="text-xs">↓</span>
-            </a>
+          <div class="pt-4 space-y-3">
+            <p class="text-base sm:text-lg font-semibold text-ink">
+              צריכים את הראש שיפצח?
+            </p>
+            <div>
+              <a href="#contact" class="inline-block bg-sage hover:bg-sageHover text-white text-sm sm:text-base font-medium tracking-wide px-9 py-3.5 rounded-[3px] shadow-sm transition-all">
+                בואו נדבר
+              </a>
+            </div>
           </div>
         </div>
 
-        <!-- צד שמאל: פורטרט נקי ללא מסגרת מצבה -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-72 sm:w-80 md:w-[340px]">
-            <!-- שכבת רקע אדיטוריאלית עדינה -->
-            <div class="absolute -bottom-3 -left-3 w-full h-full bg-[#E6E2D8] rounded-[4px]"></div>
-            <div class="relative bg-[#EAE7DF] rounded-[4px] overflow-hidden aspect-[4/5] shadow-sm">
-              <img 
-                id="adam-portrait"
-                src="adam.jpg" 
-                alt="אדם - אסטרטגיה וקריאייטיב" 
-                class="w-full h-full object-cover object-top"
-              />
-              <div id="portrait-fallback" style="display:none;" class="w-full h-full flex-col items-center justify-center text-center p-8 text-muted">
-                <span class="text-sm font-semibold text-ink mb-1">התמונה שלך תופיע כאן</span>
-                <span class="text-xs leading-relaxed">וודא שהעלית ל-GitHub קובץ תמונה בשם <code class="bg-white/70 px-1.5 py-0.5 rounded">adam.jpg</code></span>
-              </div>
+        <!-- צד שמאל: פורטרט חתוך (Cutout) עם הקעקועים -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end self-end">
+          <div class="relative w-72 sm:w-80 md:w-[380px] flex items-end justify-center">
+            <div class="lg:hidden absolute inset-x-4 bottom-0 h-[85%] rounded-t-full bg-gradient-to-t from-[#D8D0C0] to-[#EAE5DA]"></div>
+            <img 
+              id="adam-portrait"
+              src="adam.jpg" 
+              alt="אדם קובי" 
+              class="relative z-10 w-full h-auto object-contain cutout-blend select-none"
+            />
+            <div id="portrait-fallback" style="display:none;" class="w-full aspect-[4/5] mb-10 rounded bg-stone/80 border border-borderSoft flex-col items-center justify-center text-center p-6 text-muted">
+              <span class="text-sm font-semibold text-ink mb-1">העלה את התמונה החדשה בשם adam.jpg</span>
+              <span class="text-xs">לאותה תיקייה ב-GitHub והיא תיטען כאן אוטומטית</span>
             </div>
           </div>
         </div>
@@ -146,118 +137,66 @@
     </div>
   </section>
 
-  <!-- רצועת לוגואים של המותגים (מונוכרום יוקרתי) -->
-  <section class="border-y border-hairline bg-surface py-11">
-    <div class="max-w-6xl mx-auto px-6 md:px-12">
-      <p class="text-xs font-medium tracking-[0.16em] text-muted uppercase mb-8 text-center md:text-right">
-        מהלכים וקמפיינים עבור מותגים מובילים:
+  <!-- רצועת לוגואים של המותגים -->
+  <section class="bg-white py-12 border-b border-borderSoft">
+    <div class="max-w-5xl mx-auto px-6 md:px-10">
+      <p class="text-xs font-medium tracking-[0.16em] text-muted uppercase mb-8 text-center">
+        מהלכים וקמפיינים עבור מותגים מובילים
       </p>
       
-      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-8 items-center justify-items-center text-ink">
-        
-        <!-- Coca-Cola -->
-        <div class="brand-logo flex items-center justify-center h-9" title="Coca-Cola">
-          <span class="font-serif italic font-bold text-2xl tracking-tight">Coca-Cola</span>
-        </div>
-
-        <!-- BMW -->
-        <div class="brand-logo flex items-center justify-center h-9" title="BMW">
-          <svg class="h-9 w-9" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3"/>
-            <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="2"/>
-            <path d="M32 14V50M14 32H50" stroke="currentColor" stroke-width="2"/>
-            <path d="M32 14A18 18 0 0 1 50 32H32V14Z" fill="currentColor" fill-opacity="0.25"/>
-            <path d="M14 32A18 18 0 0 1 32 50V32H14Z" fill="currentColor" fill-opacity="0.25"/>
-          </svg>
-        </div>
-
-        <!-- Jeep -->
-        <div class="brand-logo flex items-center justify-center h-9" title="Jeep">
-          <span class="font-en font-extrabold text-2xl tracking-tight">Jeep</span>
-        </div>
-
-        <!-- M&M'S -->
-        <div class="brand-logo flex items-center justify-center h-9" title="M&M'S">
-          <span class="font-en font-black text-xl tracking-tighter">m&amp;m’s</span>
-        </div>
-
-        <!-- בנק הפועלים -->
-        <div class="brand-logo flex items-center gap-1.5 h-9" title="בנק הפועלים">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M4 4h16v16H4V4zm4 4v8h8V8H8z"/>
-          </svg>
-          <span class="font-bold text-base tracking-tight">בנק הפועלים</span>
-        </div>
-
-        <!-- בזק -->
-        <div class="brand-logo flex items-center gap-1.5 h-9" title="בזק">
-          <span class="font-bold text-xl tracking-tight">בזק</span>
-          <span class="inline-block w-2 h-2 rounded-full bg-current"></span>
-        </div>
-
-        <!-- טמבור -->
-        <div class="brand-logo flex items-center justify-center h-9" title="טמבור">
-          <span class="font-bold text-lg tracking-tight border-2 border-current px-2 py-0.5 leading-none">טמבור</span>
-        </div>
-
-        <!-- מיצובישי -->
-        <div class="brand-logo flex items-center gap-1.5 h-9" title="מיצובישי">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-            <polygon points="12,2 15,8 12,14 9,8"/>
-            <polygon points="12,14 18,14 21,20 15,20"/>
-            <polygon points="12,14 6,14 3,20 9,20"/>
-          </svg>
-          <span class="font-en text-xs font-bold tracking-widest uppercase">MITSUBISHI</span>
-        </div>
-
-        <!-- מי עדן -->
-        <div class="brand-logo flex items-center justify-center h-9" title="מי עדן">
-          <span class="font-semibold text-lg tracking-tight">מי עדן</span>
-        </div>
-
+      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-7 items-center justify-items-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" alt="Coca-Cola" class="logo-item h-6 sm:h-7 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW" class="logo-item h-8 sm:h-9 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Jeep_logo.svg" alt="Jeep" class="logo-item h-6 sm:h-7 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/M%26M%27s_logo.svg" alt="M&M's" class="logo-item h-6 sm:h-7 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Mitsubishi_logo.svg" alt="Mitsubishi" class="logo-item h-7 sm:h-8 w-auto object-contain" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/6/6b/Bank_Hapoalim_logo.svg" alt="בנק הפועלים" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink\'>בנק הפועלים</span>'" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/0/07/Bezeq_logo.svg" alt="בזק" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-base text-ink\'>בזק</span>'" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/7/75/Tambour_logo.svg" alt="טמבור" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink border border-ink px-1.5\'>טמבור</span>'" />
+        <img src="https://upload.wikimedia.org/wikipedia/he/8/87/Mei_Eden_logo.svg" alt="מי עדן" class="logo-item h-6 sm:h-7 w-auto object-contain" onerror="this.outerHTML='<span class=\'logo-item font-bold text-sm text-ink\'>מי עדן</span>'" />
       </div>
     </div>
   </section>
 
-  <!-- מה אני עושה -->
-  <section id="services" class="py-20 md:py-28">
-    <div class="max-w-6xl mx-auto px-6 md:px-12">
-      <div class="max-w-2xl mb-16">
+  <!-- תחומי התמחות -->
+  <section id="services" class="bg-stone py-20 md:py-24 border-b border-borderSoft">
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <div class="mb-12">
         <span class="text-xs font-semibold tracking-[0.18em] text-sage uppercase">תחומי התמחות</span>
-        <h2 class="text-3xl sm:text-4xl font-semibold text-ink mt-2.5 leading-snug">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink mt-2">
           ראש אסטרטגי וקריאייטיבי לצוותים שכבר יודעים לבצע.
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
-        <div class="border-t border-ink/15 pt-6">
-          <span class="font-en text-xs font-medium text-sage">01</span>
-          <h3 class="text-xl font-semibold text-ink mt-1.5 mb-2.5">פיצוח אסטרטגי וקונספט</h3>
-          <p class="text-muted font-light text-base leading-relaxed">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
+          <span class="font-en text-xs font-semibold text-sage">01</span>
+          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">פיצוח אסטרטגי וקונספט</h3>
+          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
             הרעיון המרכזי להשקה, מיתוג מחדש או קמפיין. זיקוק המסר שמבדל אתכם מהמתחרים ומייצר תנועה עסקית.
           </p>
         </div>
 
-        <div class="border-t border-ink/15 pt-6">
-          <span class="font-en text-xs font-medium text-sage">02</span>
-          <h3 class="text-xl font-semibold text-ink mt-1.5 mb-2.5">סטוריטלינג ושפה מותגית</h3>
-          <p class="text-muted font-light text-base leading-relaxed">
+        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
+          <span class="font-en text-xs font-semibold text-sage">02</span>
+          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">סטוריטלינג ושפה מותגית</h3>
+          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
             לזקק מוצר טכנולוגי או שירות מורכב לסיפור אנושי, חד וברור שאי אפשר להתעלם ממנו.
           </p>
         </div>
 
-        <div class="border-t border-ink/15 pt-6">
-          <span class="font-en text-xs font-medium text-sage">03</span>
-          <h3 class="text-xl font-semibold text-ink mt-1.5 mb-2.5">Naming</h3>
-          <p class="text-muted font-light text-base leading-relaxed">
+        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
+          <span class="font-en text-xs font-semibold text-sage">03</span>
+          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">Naming</h3>
+          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
             שמות לחברות, מוצרים ומהלכים, לצד טאגליינים שמחזיקים קטגוריה ונשארים בזיכרון.
           </p>
         </div>
 
-        <div class="border-t border-ink/15 pt-6">
-          <span class="font-en text-xs font-medium text-sage">04</span>
-          <h3 class="text-xl font-semibold text-ink mt-1.5 mb-2.5">נכסי דגל</h3>
-          <p class="text-muted font-light text-base leading-relaxed">
+        <div class="bg-cream/80 p-6 rounded-[4px] border border-borderSoft/80">
+          <span class="font-en text-xs font-semibold text-sage">04</span>
+          <h3 class="text-lg font-semibold text-ink mt-1 mb-1.5">נכסי דגל</h3>
+          <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
             אתרים, דפי נחיתה ומצגות משקיעים – בשיתוף מלא עם צוות הביצוע שלכם או מקצוענים שאני מגייס.
           </p>
         </div>
@@ -265,154 +204,155 @@
     </div>
   </section>
 
-  <!-- נבחרת עבודות -->
-  <section id="work" class="py-20 md:py-28 bg-surface border-y border-hairline">
-    <div class="max-w-6xl mx-auto px-6 md:px-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-        <div>
-          <span class="text-xs font-semibold tracking-[0.18em] text-sage uppercase">נבחרת עבודות</span>
-          <h2 class="text-3xl sm:text-4xl font-semibold text-ink mt-2.5">
-            פיצוחים נבחרים.
+  <!-- פיצוחים נבחרים -->
+  <section id="work" class="bg-charcoal text-white py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-6 md:px-10">
+      
+      <div class="max-w-3xl mb-14">
+        <p class="text-2xl sm:text-3xl md:text-4xl font-light text-white leading-[1.35] mb-6">
+          "הכלים התרחבו, העיקרון נשאר: לזהות אמת עסקית ולתרגם אותה לרעיון."
+        </p>
+        <div class="flex items-center gap-3">
+          <span class="h-[1px] w-8 bg-sage"></span>
+          <h2 class="text-sm font-semibold tracking-[0.18em] text-[#A8B8B0] uppercase">
+            פיצוחים נבחרים
           </h2>
         </div>
-        <p class="text-muted text-base sm:text-lg max-w-md font-light">
-          הכלים התרחבו, העיקרון נשאר: לזהות אמת עסקית ולתרגם אותה לרעיון.
-        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <!-- עבודה 1 -->
-        <article class="group bg-canvas rounded-[4px] overflow-hidden border border-hairline flex flex-col">
-          <div onclick="openMedia('video', 'HBFJpgTVJ6s', 'המאבק בסרטן השד – זוכה Eurobest & Golden Drum')" class="relative aspect-video bg-ink cursor-pointer overflow-hidden">
-            <img src="https://img.youtube.com/vi/HBFJpgTVJ6s/hqdefault.jpg" alt="המאבק בסרטן השד" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
-              <div class="w-12 h-12 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- עבודה 1: סרטן השד -->
+        <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
+          <div onclick="openMedia('video', 'HBFJpgTVJ6s', 'המאבק בסרטן השד – זוכה Eurobest & Golden Drum')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
+            <img src="https://i.ytimg.com/vi/HBFJpgTVJ6s/mqdefault.jpg" alt="המאבק בסרטן השד" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-            <span class="font-en absolute top-3 right-3 bg-ink/85 text-white text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-[2px]">
+            <span class="font-en absolute top-3 right-3 bg-black/80 text-white text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-[2px]">
               Eurobest &amp; Golden Drum Winner
             </span>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-semibold text-ink mb-2">המאבק בסרטן השד</h3>
-              <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-                <strong class="text-ink font-medium">הפיצוח:</strong> להפוך כל פסל, שלט ותמונה במרחב העירוני לפרזנטור של המטרה באמצעות סרט ורוד אחד.
+              <h3 class="text-lg font-semibold text-white mb-1.5">המאבק בסרטן השד</h3>
+              <p class="text-white/75 font-light text-sm leading-relaxed">
+                <strong class="text-white font-medium">הפיצוח:</strong> להפוך כל פסל, שלט ותמונה במרחב העירוני לפרזנטור של המטרה באמצעות סרט ורוד אחד.
               </p>
             </div>
-            <button onclick="openMedia('video', 'HBFJpgTVJ6s', 'המאבק בסרטן השד – זוכה Eurobest & Golden Drum')" class="mt-6 self-start text-xs font-semibold tracking-wider text-sage hover:text-ink transition-colors">
+            <button onclick="openMedia('video', 'HBFJpgTVJ6s', 'המאבק בסרטן השד – זוכה Eurobest & Golden Drum')" class="mt-5 self-start text-xs font-semibold tracking-wider text-[#A8B8B0] hover:text-white transition-colors">
               צפייה במהלך ←
             </button>
           </div>
         </article>
 
-        <!-- עבודה 2 -->
-        <article class="group bg-canvas rounded-[4px] overflow-hidden border border-hairline flex flex-col">
-          <div onclick="openMedia('video', 'DPlMnUfOJ_E', 'מי עדן – השקת הפקק החכם')" class="relative aspect-video bg-ink cursor-pointer overflow-hidden">
-            <img src="https://img.youtube.com/vi/DPlMnUfOJ_E/hqdefault.jpg" alt="מי עדן הפקק החכם" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
-              <div class="w-12 h-12 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+        <!-- עבודה 2: מי עדן -->
+        <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
+          <div onclick="openMedia('video', 'DPlMnUfOJ_E', 'מי עדן – השקת הפקק החכם')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
+            <img src="https://i.ytimg.com/vi/DPlMnUfOJ_E/mqdefault.jpg" alt="מי עדן הפקק החכם" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-semibold text-ink mb-2">מי עדן – הפקק החכם</h3>
-              <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-                <strong class="text-ink font-medium">הפיצוח:</strong> לקחת פיצ'ר טכנולוגי (פקק שמהבהב ומזכיר לשתות) ולהפוך אותו מ"גימיק" לסיפור אנושי שמייצר הרגל.
+              <h3 class="text-lg font-semibold text-white mb-1.5">מי עדן – הפקק החכם</h3>
+              <p class="text-white/75 font-light text-sm leading-relaxed">
+                <strong class="text-white font-medium">הפיצוח:</strong> לקחת פיצ'ר טכנולוגי (פקק שמהבהב ומזכיר לשתות) ולהפוך אותו מ"גימיק" לסיפור אנושי שמייצר הרגל.
               </p>
             </div>
-            <button onclick="openMedia('video', 'DPlMnUfOJ_E', 'מי עדן – השקת הפקק החכם')" class="mt-6 self-start text-xs font-semibold tracking-wider text-sage hover:text-ink transition-colors">
+            <button onclick="openMedia('video', 'DPlMnUfOJ_E', 'מי עדן – השקת הפקק החכם')" class="mt-5 self-start text-xs font-semibold tracking-wider text-[#A8B8B0] hover:text-white transition-colors">
               צפייה בסרט ←
             </button>
           </div>
         </article>
 
-        <!-- עבודה 3 -->
-        <article class="group bg-canvas rounded-[4px] overflow-hidden border border-hairline flex flex-col">
-          <div onclick="openMedia('video', 'UmCgYDqQcDs', 'M&M\'S – סדרת השותפים')" class="relative aspect-video bg-ink cursor-pointer overflow-hidden">
-            <img src="https://img.youtube.com/vi/UmCgYDqQcDs/hqdefault.jpg" alt="M&M'S" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
-              <div class="w-12 h-12 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+        <!-- עבודה 3: M&M'S -->
+        <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
+          <div onclick="openMedia('video', 'UmCgYDqQcDs', 'M&M\'S – סדרת השותפים')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
+            <img src="https://i.ytimg.com/vi/UmCgYDqQcDs/mqdefault.jpg" alt="M&M'S" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-semibold text-ink mb-2">M&amp;M'S – סדרת השותפים</h3>
-              <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-                <strong class="text-ink font-medium">הפיצוח:</strong> סטוריטלינג חד והומור מדויק בתוך קודים נוקשים של מותג עולמי ענק.
+              <h3 class="text-lg font-semibold text-white mb-1.5">M&amp;M'S – סדרת השותפים</h3>
+              <p class="text-white/75 font-light text-sm leading-relaxed">
+                <strong class="text-white font-medium">הפיצוח:</strong> סטוריטלינג חד והומור מדויק בתוך קודים נוקשים של מותג עולמי ענק.
               </p>
             </div>
-            <button onclick="openMedia('video', 'UmCgYDqQcDs', 'M&M\'S – סדרת השותפים')" class="mt-6 self-start text-xs font-semibold tracking-wider text-sage hover:text-ink transition-colors">
+            <button onclick="openMedia('video', 'UmCgYDqQcDs', 'M&M\'S – סדרת השותפים')" class="mt-5 self-start text-xs font-semibold tracking-wider text-[#A8B8B0] hover:text-white transition-colors">
               צפייה בסרט ←
             </button>
           </div>
         </article>
 
-        <!-- עבודה 4 -->
-        <article class="group bg-canvas rounded-[4px] overflow-hidden border border-hairline flex flex-col">
-          <div onclick="openMedia('video', 'n1qIcOFnfOE', 'מיצובישי פאג׳רו – דקאר פרו')" class="relative aspect-video bg-ink cursor-pointer overflow-hidden">
-            <img src="https://img.youtube.com/vi/n1qIcOFnfOE/hqdefault.jpg" alt="מיצובישי פאג׳רו" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
-              <div class="w-12 h-12 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+        <!-- עבודה 4: מיצובישי -->
+        <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
+          <div onclick="openMedia('video', 'n1qIcOFnfOE', 'מיצובישי פאג׳רו – דקאר פרו')" class="relative aspect-video bg-black cursor-pointer overflow-hidden">
+            <img src="https://i.ytimg.com/vi/n1qIcOFnfOE/mqdefault.jpg" alt="מיצובישי פאג׳רו" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-white text-ink flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <svg class="w-4 h-4 fill-current mr-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-semibold text-ink mb-2">מיצובישי פאג'רו – דקאר פרו</h3>
-              <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-                <strong class="text-ink font-medium">הפיצוח:</strong> עוצמה מותגית ובידול חד בקטגוריה תחרותית.
+              <h3 class="text-lg font-semibold text-white mb-1.5">מיצובישי פאג'רו – דקאר פרו</h3>
+              <p class="text-white/75 font-light text-sm leading-relaxed">
+                <strong class="text-white font-medium">הפיצוח:</strong> עוצמה מותגית ובידול חד בקטגוריה תחרותית.
               </p>
             </div>
-            <button onclick="openMedia('video', 'n1qIcOFnfOE', 'מיצובישי פאג׳רו – דקאר פרו')" class="mt-6 self-start text-xs font-semibold tracking-wider text-sage hover:text-ink transition-colors">
+            <button onclick="openMedia('video', 'n1qIcOFnfOE', 'מיצובישי פאג׳רו – דקאר פרו')" class="mt-5 self-start text-xs font-semibold tracking-wider text-[#A8B8B0] hover:text-white transition-colors">
               צפייה בסרט ←
             </button>
           </div>
         </article>
 
-        <!-- עבודה 5: טמבור -->
-        <article class="group bg-canvas rounded-[4px] overflow-hidden border border-hairline flex flex-col">
-          <div onclick="openMedia('image', 'tambour.jpg', 'טמבור – הקיר השקט (פריסת מגזין)')" class="relative aspect-video bg-[#E8E6DF] cursor-pointer overflow-hidden">
-            <img src="tambour.jpg" alt="טמבור הקיר השקט" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <span class="font-en absolute top-3 right-3 bg-ink/80 text-white text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-[2px]">
+        <!-- עבודה 5: טמבור הקיר השקט -->
+        <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
+          <div onclick="openMedia('image', document.getElementById('tambour-thumb').src, 'טמבור – הקיר השקט (פריסת מגזין)')" class="relative aspect-video bg-[#1E2124] cursor-pointer overflow-hidden">
+            <img id="tambour-thumb" src="tambour.jpg" alt="טמבור הקיר השקט" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="font-en absolute top-3 right-3 bg-black/80 text-white text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-[2px]">
               Print &amp; Media
             </span>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-semibold text-ink mb-2">טמבור – הקיר השקט</h3>
-              <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-                <strong class="text-ink font-medium">הפיצוח:</strong> להשתמש במדיה עצמה כהוכחה למוצר – עמוד שלם של רעש מוחלט מול כתבה שקטה מעבר לקיר.
+              <h3 class="text-lg font-semibold text-white mb-1.5">טמבור – הקיר השקט</h3>
+              <p class="text-white/75 font-light text-sm leading-relaxed">
+                <strong class="text-white font-medium">הפיצוח:</strong> להשתמש במדיה עצמה כהוכחה למוצר – עמוד שלם של רעש מוחלט מול כתבה שקטה מעבר לקיר.
               </p>
             </div>
-            <button onclick="openMedia('image', 'tambour.jpg', 'טמבור – הקיר השקט (פריסת מגזין)')" class="mt-6 self-start text-xs font-semibold tracking-wider text-sage hover:text-ink transition-colors">
+            <button onclick="openMedia('image', document.getElementById('tambour-thumb').src, 'טמבור – הקיר השקט (פריסת מגזין)')" class="mt-5 self-start text-xs font-semibold tracking-wider text-[#A8B8B0] hover:text-white transition-colors">
               הגדלת המודעה ←
             </button>
           </div>
         </article>
 
         <!-- עבודה 6: Jeep -->
-        <article class="group bg-canvas rounded-[4px] overflow-hidden border border-hairline flex flex-col">
-          <div onclick="openMedia('image', 'jeep.jpg', 'Jeep – חוויית שטח')" class="relative aspect-video bg-[#E8E6DF] cursor-pointer overflow-hidden">
-            <img src="jeep.jpg" alt="Jeep" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
-            <span class="font-en absolute top-3 right-3 bg-ink/80 text-white text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-[2px]">
+        <article class="group bg-[#2B2F33] rounded-[4px] overflow-hidden border border-white/10 flex flex-col">
+          <div onclick="openMedia('image', document.getElementById('jeep-thumb').src, 'Jeep – חוויית שטח')" class="relative aspect-video bg-[#1E2124] cursor-pointer overflow-hidden">
+            <img id="jeep-thumb" src="jeep.jpg" alt="Jeep" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+            <span class="font-en absolute top-3 right-3 bg-black/80 text-white text-[10px] font-medium tracking-wider px-2.5 py-1 rounded-[2px]">
               Print
             </span>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-semibold text-ink mb-2">Jeep</h3>
-              <p class="text-muted font-light text-sm sm:text-base leading-relaxed">
-                <strong class="text-ink font-medium">הפיצוח:</strong> שינוי פרספקטיבה ויזואלי אחד שמספר בשנייה את היכולת של הרכב בלי צורך במילה מיותרת.
+              <h3 class="text-lg font-semibold text-white mb-1.5">Jeep</h3>
+              <p class="text-white/75 font-light text-sm leading-relaxed">
+                <strong class="text-white font-medium">הפיצוח:</strong> שינוי פרספקטיבה ויזואלי אחד שמספר בשנייה את היכולת של הרכב בלי צורך במילה מיותרת.
               </p>
             </div>
-            <button onclick="openMedia('image', 'jeep.jpg', 'Jeep – חוויית שטח')" class="mt-6 self-start text-xs font-semibold tracking-wider text-sage hover:text-ink transition-colors">
+            <button onclick="openMedia('image', document.getElementById('jeep-thumb').src, 'Jeep – חוויית שטח')" class="mt-5 self-start text-xs font-semibold tracking-wider text-[#A8B8B0] hover:text-white transition-colors">
               הגדלת המודעה ←
             </button>
           </div>
@@ -422,51 +362,58 @@
   </section>
 
   <!-- רקע + יצירת קשר -->
-  <section id="about" class="py-20 md:py-28">
-    <div class="max-w-6xl mx-auto px-6 md:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+  <section id="about" class="bg-cream py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         
         <div class="lg:col-span-6 space-y-6">
           <span class="text-xs font-semibold tracking-[0.18em] text-sage uppercase">רקע</span>
           <h2 class="text-3xl sm:text-4xl font-semibold text-ink leading-snug">
-            ניסיון של משרד גדול. ישירות של שותף לדרך.
+            ניסיון של משרד גדול. אכפתיות של שותף למטרה.
           </h2>
           <p class="text-lg font-light text-ink/85 leading-relaxed">
             נעים מאוד, אדם. בן 44 משוהם. אחרי שני עשורים בחדרי הקריאייטיב של משרדי הפרסום הגדולים, אני מביא את אותו עומק מחשבתי ישירות לשולחן שלכם – בלי פוליטיקה, בלי ההסתעפויות של משרד פרסום, בשירותיות ויחס אישי.
           </p>
 
-          <div id="contact" class="pt-6 border-t border-hairline space-y-4">
-            <p class="font-semibold text-ink text-base">יש מהלך על הפרק? דברו איתי ישירות:</p>
+          <!-- יצירת קשר ישירה: כפתורים קצרים + מספר טלפון כתוב ולחיץ -->
+          <div id="contact" class="pt-6 border-t border-borderSoft space-y-5">
             <div class="flex flex-wrap gap-3">
-              <a id="wa-link" href="#" target="_blank" class="bg-sage hover:bg-sageHover text-white font-medium px-6 py-3 rounded-[3px] text-sm transition-colors">
-                הודעה בוואטסאפ
+              <a id="wa-link" href="https://wa.me/972525135255" target="_blank" class="bg-sage hover:bg-sageHover text-white font-medium px-6 py-2.5 rounded-[3px] text-sm transition-colors">
+                וואטסאפ
               </a>
-              <a id="tel-link" href="#" class="bg-surface hover:bg-white text-ink border border-hairline font-medium px-6 py-3 rounded-[3px] text-sm transition-colors">
-                שיחת טלפון
+              <a id="tel-btn" href="tel:+972525135255" class="bg-white hover:bg-stone text-ink border border-borderSoft font-medium px-6 py-2.5 rounded-[3px] text-sm transition-colors">
+                טלפון
               </a>
-              <a id="mail-link" href="#" class="bg-surface hover:bg-white text-ink border border-hairline font-medium px-6 py-3 rounded-[3px] text-sm transition-colors">
-                שליחת מייל
+              <a id="mail-link" href="mailto:adamkubi82@gmail.com" class="bg-white hover:bg-stone text-ink border border-borderSoft font-medium px-6 py-2.5 rounded-[3px] text-sm transition-colors">
+                מייל
+              </a>
+            </div>
+
+            <div>
+              <a id="tel-text" href="tel:+972525135255" dir="ltr" class="inline-block text-2xl sm:text-3xl font-semibold text-ink hover:text-sage transition-colors tracking-tight">
+                052-5135255
               </a>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-6 bg-surface p-8 sm:p-10 rounded-[4px] border border-hairline">
+        <!-- טופס מהיר שמחובר ל-Supabase -->
+        <div class="lg:col-span-6 bg-white p-8 sm:p-10 rounded-[4px] border border-borderSoft shadow-sm">
           <h3 class="text-xl font-semibold text-ink mb-1.5">או השאירו פרטים ואחזור אליכם</h3>
           <p class="text-sm font-light text-muted mb-6">בלי אנשי מכירות בדרך — הפנייה מגיעה ישירות אליי.</p>
 
           <form id="lead-form" class="space-y-4">
             <div>
               <label for="name" class="block text-xs font-medium text-ink mb-1.5">שם מלא</label>
-              <input type="text" id="name" required placeholder="איך קוראים לך?" class="w-full bg-canvas border border-hairline rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage" />
+              <input type="text" id="name" required placeholder="איך קוראים לך?" class="w-full bg-cream border border-borderSoft rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage" />
             </div>
             <div>
               <label for="contact-info" class="block text-xs font-medium text-ink mb-1.5">טלפון או מייל</label>
-              <input type="text" id="contact-info" required placeholder="לאן לחזור?" class="w-full bg-canvas border border-hairline rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage" />
+              <input type="text" id="contact-info" required placeholder="לאן לחזור?" class="w-full bg-cream border border-borderSoft rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage" />
             </div>
             <div>
               <label for="message" class="block text-xs font-medium text-ink mb-1.5">על איזה אתגר או מהלך מדובר? (אופציונלי)</label>
-              <textarea id="message" rows="3" placeholder="השקה, מיתוג מחדש, אתר או פיצוח קריאייטיבי..." class="w-full bg-canvas border border-hairline rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage"></textarea>
+              <textarea id="message" rows="3" placeholder="השקה, מיתוג מחדש, אתר או פיצוח קריאייטיבי..." class="w-full bg-cream border border-borderSoft rounded-[3px] px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage"></textarea>
             </div>
             <button type="submit" id="submit-btn" class="w-full bg-ink hover:bg-sage text-white font-medium py-3.5 rounded-[3px] text-sm transition-colors">
               שליחה
@@ -479,16 +426,16 @@
     </div>
   </section>
 
-  <footer class="border-t border-hairline py-8 text-center text-xs font-light text-muted">
-    <div class="max-w-6xl mx-auto px-6">
-      © 2026 אדם — אסטרטגיה, קונספטים וסיפור מותג.
+  <footer class="bg-stone border-t border-borderSoft py-7 text-center text-xs font-light text-muted">
+    <div class="max-w-5xl mx-auto px-6">
+      © 2026 אדם קובי — אסטרטגיה, קונספטים וסיפור מותג.
     </div>
   </footer>
 
   <!-- מודאל לייטבוקס -->
-  <div id="media-modal" class="fixed inset-0 z-50 bg-ink/90 hidden items-center justify-center p-4 sm:p-8" onclick="closeMedia()">
+  <div id="media-modal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 sm:p-8" onclick="closeMedia()">
     <div class="relative w-full max-w-4xl bg-black rounded-[4px] overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between px-5 py-3.5 bg-ink text-white">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-charcoal text-white">
         <span id="modal-title" class="text-sm font-medium"></span>
         <button onclick="closeMedia()" class="text-white/70 hover:text-white text-xl leading-none px-2">&times;</button>
       </div>
@@ -502,26 +449,34 @@
   </div>
 
   <script>
-    // זיהוי אוטומטי של סיומת התמונה של אדם (jpg / JPG / png)
-    const portraitImg = document.getElementById('adam-portrait');
-    const portraitCandidates = ['adam.jpg', 'adam.JPG', 'adam.jpeg', 'adam.png'];
-    let candidateIdx = 0;
-    portraitImg.onerror = function() {
-      candidateIdx++;
-      if (candidateIdx < portraitCandidates.length) {
-        portraitImg.src = portraitCandidates[candidateIdx];
-      } else {
-        portraitImg.style.display = 'none';
-        document.getElementById('portrait-fallback').style.display = 'flex';
-      }
-    };
+    function attachFallback(imgId, candidates, onFailAll) {
+      const el = document.getElementById(imgId);
+      if (!el) return;
+      let idx = 0;
+      el.onerror = function() {
+        idx++;
+        if (idx < candidates.length) {
+          el.src = candidates[idx];
+        } else if (onFailAll) {
+          onFailAll(el);
+        }
+      };
+    }
 
-    // קישורי יצירת קשר
+    attachFallback('adam-portrait', ['adam.jpg', 'adam.JPG', 'adam.jpeg', 'adam.png'], function(el) {
+      el.style.display = 'none';
+      document.getElementById('portrait-fallback').style.display = 'flex';
+    });
+
+    attachFallback('tambour-thumb', ['tambour.jpg', 'tambour.JPG', 'tambour.jpeg', 'tambour.png', 'story.jpg']);
+    attachFallback('jeep-thumb', ['jeep.jpg', 'jeep.JPG', 'jeep.jpeg', 'jeep.png', 'jeep7.jpg']);
+
     document.getElementById('wa-link').href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent('היי אדם, הגעתי מהאתר שלך ואשמח לדבר')}`;
-    document.getElementById('tel-link').href = `tel:${SITE_CONFIG.phoneTel}`;
+    document.getElementById('tel-btn').href = `tel:${SITE_CONFIG.phoneTel}`;
+    document.getElementById('tel-text').href = `tel:${SITE_CONFIG.phoneTel}`;
+    document.getElementById('tel-text').textContent = SITE_CONFIG.phoneDisplay;
     document.getElementById('mail-link').href = `mailto:${SITE_CONFIG.email}`;
 
-    // חיבור ל-Supabase
     const supabaseClient = window.supabase.createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseKey);
 
     document.getElementById('lead-form').addEventListener('submit', async function(e) {
